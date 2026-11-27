@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ai365Lab 링크 허브</title>
+<meta name="description" content="과학·로또 통계·AI 프롬프트·쇼핑 노트, Ai365Lab의 모든 채널을 한곳에.">
+<meta property="og:title" content="Ai365Lab 링크 허브">
+<meta property="og:description" content="과학·로또 통계·AI 프롬프트·쇼핑 노트를 한곳에서.">
+<meta property="og:type" content="website">
+<!-- OG 이미지: 업로드 후 실제 주소로 바꾸세요 -->
+<!-- <meta property="og:image" content="https://YOUR-ID.github.io/hub/og.png"> -->
+<style>
+  :root{
+    --bg:#f6f5fb; --card:#ffffff; --ink:#1d1b2e; --sub:#5d5a72; --line:#e6e3f2;
+    --brand:#5b4bdb; --brand-soft:#eeebff; --money:#0f8a5f; --money-soft:#e3f5ee;
+    --soon:#9a96b0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14131c; --card:#1e1c2a; --ink:#f1effa; --sub:#a9a5c0; --line:#2e2b40;
+      --brand:#9d92ff; --brand-soft:#2a2650; --money:#4fd1a0; --money-soft:#183b30; --soon:#6d6985; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.5}
+  .wrap{max-width:520px;margin:0 auto;padding:32px 18px 48px}
+  header{text-align:center;margin-bottom:24px}
+  .logo{width:88px;height:88px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#5b4bdb,#2bb3a0);color:#fff;font-weight:800;font-size:26px;letter-spacing:-.5px}
+  h1{font-size:22px;margin:0 0 4px}
+  .tag{color:var(--sub);font-size:14px;margin:0}
+  .featured{background:var(--brand);color:#fff;border-radius:16px;padding:16px 18px;margin:0 0 22px;
+    display:block;text-decoration:none}
+  .featured small{opacity:.85;font-size:12px;display:block;margin-bottom:2px}
+  .featured b{font-size:16px}
+  h2{font-size:13px;color:var(--sub);font-weight:700;letter-spacing:.04em;margin:22px 4px 10px}
+  .list{display:flex;flex-direction:column;gap:10px}
+  a.item,div.item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;transition:transform .12s, border-color .12s}
+  a.item:hover{transform:translateY(-1px);border-color:var(--brand)}
+  .ico{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--brand-soft)}
+  .money .ico{background:var(--money-soft)}
+  .txt{flex:1;min-width:0}
+  .txt b{display:block;font-size:15px}
+  .txt span{display:block;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--money-soft);color:var(--money);white-space:nowrap}
+  div.item.soon{border-style:dashed;color:var(--soon)}
+  div.item.soon .ico{background:transparent;border:1px dashed var(--soon)}
+  .disc{font-size:12px;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:10px 12px;margin-top:10px}
+  footer{text-align:center;font-size:12px;color:var(--sub);margin-top:30px}
+  footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Ai</div>
+    <h1>Ai365Lab</h1>
+    <p class="tag">과학 · 로또 통계 · AI 프롬프트 · 쇼핑 노트를 한곳에</p>
+  </header>
+
+  <!-- 이번 달 추천 글: 페이스북 게시물에서 "프로필 링크 → 이번 달 추천"으로 유도할 자리 -->
+  <a id="featured" class="featured" href="#" style="display:none"></a>
+
+  <h2>정보 채널</h2>
+  <div class="list" id="info"></div>
+
+  <h2>쇼핑 노트</h2>
+  <div class="list" id="shop"></div>
+  <p class="disc">
+    쇼핑 노트의 일부 글에는 제휴 링크가 있습니다.<br>
+    · PICKCRUSH: 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+    · UNBOXING: As an Amazon Associate I earn from qualifying purchases.
+  </p>
+
+  <footer>© <span id="y"></span> Ai365Lab · <a href="https://www.facebook.com/">Facebook</a></footer>
+</div>
+
+<script>
+/* ===== 여기만 고치면 됩니다 ===== */
+// 페이스북 유입 측정용 꼬리표. 블로그 통계·GA에서 utm_source=facebook으로 확인
+const UTM = "utm_source=facebook&utm_medium=hub";
+
+// 이번 달 추천 글 (비우려면 FEATURED = null)
+const FEATURED = {
+  label: "이번 달 추천 글",
+  title: "여기에 이번 달 대표 글 제목",
+  url: "https://pickcrush.blogspot.com/"
+};
+
+const INFO = [
+  { icon:"🔭", name:"세상 한 접시 · PlanetPlate", desc:"어려운 과학 뉴스, 맛있는 것만 덜어 왔어요", url:"https://planet-plate.blogspot.com/" },
+  { icon:"🎱", name:"LOTTO Ai365Lab", desc:"당첨번호 기록을 숫자로 살펴보는 곳", url:"https://lottoai365lab.blogspot.com/" },
+  { icon:"🧰", name:"AI PROMPT BOX", desc:"필요한 순간, 꺼내 쓰는 AI 프롬프트", url:"https://ai-promptbox.blogspot.com/" },
+  { icon:"▶️", name:"YouTube · Ai365Lab", desc:"AI로 만들고 실험하는 영상 기록", url:"https://www.youtube.com/@surisuriai" },
+  { icon:"＋", name:"새 채널 준비 중", desc:"곧 열립니다", url:"" }   // 슬롯 1
+];
+
+const SHOP = [
+  { icon:"🛒", name:"PICKCRUSH", desc:"재 보고, 반할 것만 고르는 구매 노트", url:"https://pickcrush.blogspot.com/", badge:"쿠팡 제휴" },
+  { icon:"📦", name:"UNBOXING", desc:"Korea, unboxed. 한국 제품 영문 리뷰", url:"https://un-box-ing.blogspot.com/", badge:"Amazon 제휴" },
+  { icon:"＋", name:"새 채널 준비 중", desc:"곧 열립니다", url:"" }   // 슬롯 2
+];
+/* ============================== */
+
+function withUtm(u){ if(!u) return u; return u + (u.includes("?") ? "&" : "?") + UTM; }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function render(list, el, money){
+  el.innerHTML = list.map(x => {
+    const inner = `<div class="ico">${esc(x.icon)}</div><div class="txt"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></div>` +
+                  (x.badge ? `<span class="badge">${esc(x.badge)}</span>` : "");
+    if(!x.url) return `<div class="item soon">${inner}</div>`;
+    return `<a class="item${money?" money":""}" href="${esc(withUtm(x.url))}" target="_blank" rel="noopener${money?" sponsored":""}">${inner}</a>`;
+  }).join("");
+}
+render(INFO, document.getElementById("info"), false);
+render(SHOP, document.getElementById("shop"), true);
+if (FEATURED){
+  const f = document.getElementById("featured");
+  f.href = withUtm(FEATURED.url); f.target = "_blank"; f.rel = "noopener";
+  f.innerHTML = `<small>${esc(FEATURED.label)}</small><b>${esc(FEATURED.title)}</b>`;
+  f.style.display = "block";
+}
+document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
