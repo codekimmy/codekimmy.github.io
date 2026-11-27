@@ -119,13 +119,14 @@ const SHOP = [
 /* ============================== */
 
 function withUtm(u){ if(!u) return u; return u + (u.includes("?") ? "&" : "?") + UTM; }
+function slug(u){ try{ const h=new URL(u); return (h.hostname.replace(/^www\./,'').split('.')[0] + h.pathname.replace(/\/$/,'').replace(/[^a-z0-9]+/gi,'-')).toLowerCase(); }catch(e){ return 'link'; } }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function render(list, el, money){
   el.innerHTML = list.map(x => {
     const inner = `<div class="ico">${esc(x.icon)}</div><div class="txt"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></div>` +
                   (x.badge ? `<span class="badge">${esc(x.badge)}</span>` : "");
     if(!x.url) return `<div class="item soon">${inner}</div>`;
-    return `<a class="item${money?" money":""}" href="${esc(withUtm(x.url))}" target="_blank" rel="noopener${money?" sponsored":""}">${inner}</a>`;
+    return `<a class="item${money?" money":""}" href="${esc(withUtm(x.url))}" target="_blank" rel="noopener${money?" sponsored":""}" data-goatcounter-click="out-${esc(slug(x.url))}" data-goatcounter-title="${esc(x.name)}">${inner}</a>`;
   }).join("");
 }
 render(INFO, document.getElementById("info"), false);
@@ -133,6 +134,7 @@ render(SHOP, document.getElementById("shop"), true);
 if (FEATURED){
   const f = document.getElementById("featured");
   f.href = withUtm(FEATURED.url); f.target = "_blank"; f.rel = "noopener";
+  f.dataset.goatcounterClick = "featured-" + slug(FEATURED.url); f.dataset.goatcounterTitle = "추천: " + FEATURED.title;
   f.innerHTML = `<small>${esc(FEATURED.label)}</small><b>${esc(FEATURED.title)}</b>` +
     (FEATURED.badge ? `<span class="fbadge">${esc(FEATURED.badge)}</span>` : "");
   if (FEATURED.badge) f.rel = "noopener sponsored";
@@ -140,5 +142,7 @@ if (FEATURED){
 }
 document.getElementById("y").textContent = new Date().getFullYear();
 </script>
+<!-- 방문자 통계: GoatCounter (무료). 코드가 바뀌면 아래 ai365lab 부분만 수정 -->
+<script data-goatcounter="https://ai365lab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
